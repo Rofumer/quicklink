@@ -20,6 +20,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.component.FireworkExplosion;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 
@@ -156,7 +157,7 @@ public class ItemPlugBlockEntityRenderer implements BlockEntityRenderer<ItemPlug
                                      Direction face, float u0, float u1, float v0, float v1, float eps,
                                      float U0, float U1, float V0, float V1,
                                      byte dyeId, int light, int overlay) {
-        int rgb = DyeColor.byId(dyeId & 0xFF).getFireworkColor();
+        int rgb = FireworkExplosion.defaultFireworkTint(DyeColor.byId(dyeId & 0xFF));
         float r = gammaLift(((rgb >> 16) & 0xFF) / 255f, COLOR_GAMMA);
         float g = gammaLift(((rgb >>  8) & 0xFF) / 255f, COLOR_GAMMA);
         float b = gammaLift(( rgb        & 0xFF) / 255f, COLOR_GAMMA);

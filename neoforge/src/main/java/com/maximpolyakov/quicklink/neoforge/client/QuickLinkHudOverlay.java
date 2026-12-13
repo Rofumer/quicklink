@@ -4,18 +4,17 @@ import com.maximpolyakov.quicklink.neoforge.UpgradeTier;
 import com.maximpolyakov.quicklink.neoforge.blockentity.EnergyPlugBlockEntity;
 import com.maximpolyakov.quicklink.neoforge.blockentity.FluidPlugBlockEntity;
 import com.maximpolyakov.quicklink.neoforge.blockentity.ItemPlugBlockEntity;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import net.neoforged.neoforge.client.gui.HudLayer;
 
 public final class QuickLinkHudOverlay {
 
-    public static final GuiLayer LAYER = QuickLinkHudOverlay::render;
+    public static final HudLayer LAYER = QuickLinkHudOverlay::render;
 
-    private static void render(net.minecraft.client.gui.GuiGraphicsExtractor gui, DeltaTracker delta) {
+    private static void render(net.minecraft.client.gui.GuiGraphicsExtractor gui) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null || mc.gui.hud.isHidden()) return;
         if (mc.gui.screen() != null) return;

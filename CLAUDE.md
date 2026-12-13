@@ -11,8 +11,8 @@ Each plug has a **role** (PLUG = source, POINT = destination) and a **color** fo
 
 ## Branch & Version
 
-- **Active migration branch:** `migration/mc-26.3`
-- **Target:** MC 26.3 / NeoForge 26.3.0.12-beta (ModDevGradle 2.0.147 — 2.0.141 cannot recompile the 26.3 Minecraft sources)
+- **Active migration branch:** `migration/mc-26.4`
+- **Target:** MC 26.4 / NeoForge 26.4.0.25-beta (ModDevGradle 2.0.150)
 - **Main branch:** `master` (still MC 1.21.1)
 
 ## Project Structure
@@ -58,8 +58,8 @@ ITEMS.register("name", id ->
 
 ### GUI / HUD
 - `GuiGraphics` → `GuiGraphicsExtractor`
-- HUD layers: use `RegisterGuiLayersEvent` (mod bus) + `GuiLayer` interface  
-  `event.registerAboveAll(Identifier, GuiLayer)` — NOT `RenderGuiEvent.Post` (fires after flush)
+- HUD layers: use `RegisterHudLayersEvent` (mod bus) + `HudLayer` interface (`render(GuiGraphicsExtractor)`, no `DeltaTracker`)  
+  `event.registerAboveAll(Identifier, HudLayer)` — NOT `RenderGuiEvent.Post` (fires after flush)
 
 ### Rendering
 - `BlockEntityRenderer<BE>` → `BlockEntityRenderer<BE, RenderState>`
@@ -100,6 +100,14 @@ level.getDataStorage().computeIfAbsent(TYPE);  // no factory lambda
   `ResourceHandlerUtil.findExtractableResource(handler, filter, Transaction.getCurrentOpenedTransaction())`;
   passing `null` there throws if the thread already has a transaction open.
 
+### MC 26.4 specifics
+
+- **Config types renamed.** `ModConfig.Type.COMMON` → `ModConfig.Type.LOCAL` (non-synced local config; `SERVER` became `SYNCED`).
+- **HUD layer API renamed.** `RegisterGuiLayersEvent` → `RegisterHudLayersEvent`, `GuiLayer` → `HudLayer`, and `HudLayer.render(GuiGraphicsExtractor)` dropped the `DeltaTracker` parameter.
+- **BlockEntityRenderers moved to client registry.** `EntityRenderersEvent.RegisterRenderers` is gone; `NeoForgeClientEvents` is now `@Mod(value = QuickLink.MOD_ID, dist = Dist.CLIENT)` and registers renderers via `DependentDeferredRegister.createBlockEntityRenderers(QuickLink.MOD_ID)`.
+- **`BlockEntity.getUpdateTag` takes `HolderGetter.Provider`** instead of `HolderLookup.Provider`.
+- **`DyeColor.getFireworkColor()` removed.** Replaced with `FireworkExplosion.defaultFireworkTint(DyeColor)`.
+
 ### Resources
 - Recipe ingredients: `{"item":"minecraft:X"}` → `"minecraft:X"`
 - Item models: need `assets/<ns>/items/<name>.json` → `{"model":{"type":"minecraft:model","model":"..."}}`
@@ -108,7 +116,7 @@ level.getDataStorage().computeIfAbsent(TYPE);  // no factory lambda
 ## Build Notes
 
 ```bash
-./gradlew build          # produces build/libs/QuickLink-1.1.18-26.3.jar
+./gradlew build          # produces build/libs/QuickLink-1.1.18-26.4.jar
 ./gradlew runClient      # dev client (run/ dir)
 ./gradlew compileJava    # fast compile check
 ```
@@ -199,9 +207,8 @@ Optional runtime integrations live in `neoforge/.../compat/`. Both are `compileO
 
 ## Open Issues
 
-Migration to MC 26.3 builds and unit-tests clean, but nothing on this branch has been run in-game yet.
-FTB Teams/Chunks have no 26.2+ release; the branch still compiles against the 26.1.2 jars (compileOnly,
-optional at runtime), so the team/claim integration is untested on 26.3.
+Migration to MC 26.4 builds and unit-tests clean, but nothing on this branch has been run in-game yet.
+WTHIT stops at 26.3 (`neo-21.1.0`) and FTB Teams/Chunks have no 26.2+ release (still compiled against 26.1.2 jars; all optional at runtime), so those integrations are untested on 26.4.
 
 ## Conventions
 

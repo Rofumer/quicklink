@@ -20,6 +20,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.component.FireworkExplosion;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 
@@ -136,7 +137,7 @@ public class FluidPlugBlockEntityRenderer implements BlockEntityRenderer<FluidPl
     private static void drawQuadrant(VertexConsumer vc,PoseStack.Pose pose,Matrix4f mat,
                                      Direction face,float u0,float u1,float v0,float v1,float eps,
                                      float U0,float U1,float V0,float V1,byte dyeId,int light,int overlay){
-        int rgb=DyeColor.byId(dyeId&0xFF).getFireworkColor();
+        int rgb=FireworkExplosion.defaultFireworkTint(DyeColor.byId(dyeId&0xFF));
         drawRectOnFace(vc,pose,mat,face,eps,u0,u1,v0,v1,U0,U1,V0,V1,
                 gammaLift(((rgb>>16)&0xFF)/255f,COLOR_GAMMA),
                 gammaLift(((rgb>> 8)&0xFF)/255f,COLOR_GAMMA),

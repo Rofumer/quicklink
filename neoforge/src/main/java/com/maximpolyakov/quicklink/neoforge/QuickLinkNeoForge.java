@@ -90,7 +90,7 @@ public final class QuickLinkNeoForge {
     public QuickLinkNeoForge(IEventBus modBus, ModContainer container) {
         QuickLink.init();
 
-        container.registerConfig(ModConfig.Type.COMMON, QuickLinkConfig.SPEC);
+        container.registerConfig(ModConfig.Type.LOCAL, QuickLinkConfig.SPEC);
 
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
